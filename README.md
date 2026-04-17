@@ -18,6 +18,21 @@ This repo is an experimental fork for capsid-specific customization of the SAM3 
 
 This repository still tracks the upstream SAM3 codebase and should stay close to that structure so local customizations remain explicit.
 
+## Data Root
+
+Paths outside git are read from the environment, never stored here:
+
+```bash
+export SAM3_TESTS_DATA=/path/to/local/data   # bash/sync_logs_from_cluster.sh pulls runs into $SAM3_TESTS_DATA/sam/logs
+export CLUSTER_SSH=user@cluster              # ssh destination of the cluster (user@host or an ssh-config alias)
+export CLUSTER_ROOT=/path/to/group/storage   # the group storage root on the cluster
+```
+
+`bash/launch_batch_training.sh` (run on the cluster) and `bash/sync_logs_from_cluster.sh` (run locally)
+find the cluster's data under `$CLUSTER_ROOT/sam/`; `DATA_ROOT_BASE`, `LOG_ROOT`, `--remote`, `--remote-dir`
+and `--local-dir` override them. Slurm jobs (`sam3/train/train.py --use-cluster 1`) take their partition
+from `--partition`, or else from `SBATCH_PARTITION` in the environment, which sbatch reads.
+
 # SAM 3: Segment Anything with Concepts
 
 Meta Superintelligence Labs

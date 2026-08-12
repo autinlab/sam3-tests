@@ -31,8 +31,3 @@ Validation should end in a clear disposition:
 - promote
 - keep sandbox-only
 - discard
-
-## Hub Relationship
-
-The hub decides when a sandbox result matters.
-This repo only supports the experimental execution.

@@ -31,7 +31,6 @@ Local specs live in `docs/specs/`.
 2. Write `plan.md` and `tasks.md`.
 3. Implement in the repo.
 4. Record whether the result should be promoted, discarded, or kept as sandbox-only.
-5. Sync meaningful outcome back to the hub.
 
 ## Definition Of Done
 
@@ -39,8 +38,3 @@ Work is done when:
 
 - the experiment has a clear result
 - the promotion decision is explicit
-- any hub-level routing consequence is synced back
-
-## Hub Sync Rule
-
-Sync back when the experiment changes repo routing, creates a blocker, or produces a result worth promoting.
